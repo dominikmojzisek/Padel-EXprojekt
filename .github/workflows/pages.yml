@@ -26,13 +26,16 @@ jobs:
       - name: Stažení souborů
         uses: actions/checkout@v4
 
+      - name: Testy výpočtů (rating, losování, slučování dat)
+        run: node --test
+
       - name: Nastavení Pages
         uses: actions/configure-pages@v5
 
       - name: Příprava souborů aplikace
         run: |
           mkdir _site
-          cp index.html 404.html manifest.webmanifest sw.js icon.svg _site/
+          cp index.html 404.html manifest.webmanifest sw.js styles.css core.js app.js dropbox.js icon.svg icon-180.png icon-192.png icon-512.png _site/
           touch _site/.nojekyll
 
       - name: Nahrání balíčku

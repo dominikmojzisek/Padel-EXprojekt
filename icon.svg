@@ -1,6 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- pozadí: vlevo barva padelu, vpravo barva squashe -->
   <rect width="512" height="512" fill="#0f766e"/>
-  <circle cx="256" cy="256" r="150" fill="#d9f24a"/>
-  <path d="M130 170 C 200 215 200 297 130 342" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-  <path d="M382 170 C 312 215 312 297 382 342" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+  <path d="M286 0H512V512H226Z" fill="#7c3aed"/>
+  <!-- squashová raketa: úzký rám s výpletem, dlouhý krk -->
+  <g transform="rotate(38 256 330)">
+    <clipPath id="h"><ellipse cx="256" cy="175" rx="46" ry="72"/></clipPath>
+    <g clip-path="url(#h)" stroke="#fff" stroke-width="3" opacity=".75">
+      <path d="M226 95V255M241 95V255M256 95V255M271 95V255M286 95V255"/>
+      <path d="M200 125H312M200 145H312M200 165H312M200 185H312M200 205H312M200 225H312"/>
+    </g>
+    <ellipse cx="256" cy="175" rx="52" ry="78" fill="none" stroke="#fff" stroke-width="13"/>
+    <path d="M256 253V335" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+    <rect x="244" y="325" width="24" height="78" rx="9" fill="#1b2733"/>
+  </g>
+  <!-- padelová raketa: plná hlava s otvory, krátká rukojeť -->
+  <g transform="rotate(-38 256 330)">
+    <path d="M256 104c44 0 74 34 74 80 0 44-26 68-52 96h-44c-26-28-52-52-52-96 0-46 30-80 74-80Z" fill="#fff"/>
+    <g fill="#0f766e">
+      <circle cx="256" cy="140" r="8"/><circle cx="228" cy="150" r="8"/><circle cx="284" cy="150" r="8"/>
+      <circle cx="214" cy="180" r="8"/><circle cx="242" cy="175" r="8"/><circle cx="270" cy="175" r="8"/><circle cx="298" cy="180" r="8"/>
+      <circle cx="228" cy="208" r="8"/><circle cx="256" cy="208" r="8"/><circle cx="284" cy="208" r="8"/>
+      <circle cx="256" cy="240" r="8"/>
+    </g>
+    <rect x="243" y="276" width="26" height="118" rx="9" fill="#1b2733"/>
+  </g>
+  <!-- míčky: žlutý padelový a černý squashový se dvěma žlutými tečkami -->
+  <circle cx="150" cy="372" r="31" fill="#d9f24a"/>
+  <path d="M128 351c16 12 16 31 0 43M172 351c-16 12-16 31 0 43" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="364" cy="376" r="22" fill="#111827"/>
+  <circle cx="357" cy="372" r="3.5" fill="#fde047"/><circle cx="369" cy="372" r="3.5" fill="#fde047"/>
 </svg>

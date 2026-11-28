@@ -235,7 +235,7 @@ function playerLog(id,D){
   return out.reverse();
 }
 
-/* Kdo s kým (spoluhráč/soupeř) už byl rozlosován. scope: 'ses' | 'all' | undefined (podle nastavení)
+/* Kdo s kým (spoluhráč/soupeř) už hrál. scope: 'ses' | 'all' | undefined (podle nastavení)
    G = počet zápasů, RS = počet pauz, LR = kdo pauzoval v posledním kole dne */
 function pairHist(exclude,scope){
   const Pm={},Om={},G={},RS={};let LR={};
@@ -247,8 +247,12 @@ function pairHist(exclude,scope){
     if(rd.sid===S.cur){LR={};rd.rest.forEach(x=>LR[x]=1)}
     if(scope==='ses'&&rd.sid!==S.cur)return;
     rd.matches.forEach(m=>{
-      if(m.a.length>1){inc(Pm,m.a[0],m.a[1]);inc(Pm,m.b[0],m.b[1])}
-      m.a.forEach(x=>m.b.forEach(y=>inc(Om,x,y)));
+      /* spoluhráči a soupeři se počítají jen ze zápasů s výsledkem – rozlosovaný, ale neodehraný zápas se nepočítá */
+      if(isScored(m)){
+        if(m.a.length>1){inc(Pm,m.a[0],m.a[1]);inc(Pm,m.b[0],m.b[1])}
+        m.a.forEach(x=>m.b.forEach(y=>inc(Om,x,y)));
+      }
+      /* pro střídání pauz se počítá i rozlosovaný zápas (hráč v tom kole nepauzoval) */
       m.a.concat(m.b).forEach(x=>G[x]=(G[x]||0)+1);
     });
     rd.rest.forEach(x=>RS[x]=(RS[x]||0)+1);

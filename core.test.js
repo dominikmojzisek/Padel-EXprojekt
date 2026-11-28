@@ -81,6 +81,19 @@ test('rating: vítěz získá, poražený ztratí, oprava výsledku vše přepo�
   m.b.forEach(id=>assert.ok(D.R[id].rating>c.S.players.find(p=>p.id===id).r0));
 });
 
+test('soupeři a spoluhráči: počítají se jen zápasy s výsledkem',()=>{
+  const c=setup(8),rd=addRound(c,ids(c)),m=rd.matches[0],m2=rd.matches[1];
+  score(m,6,3);                                            /* druhý zápas zůstane bez výsledku */
+  const H=c.pairHist(null,'ses');
+  assert.equal(H.O[H.k(m.a[0],m.b[0])],1);
+  assert.equal(H.P[H.k(m.a[0],m.a[1])],1);
+  assert.equal(H.O[H.k(m2.a[0],m2.b[0])]||0,0);
+  assert.equal(H.P[H.k(m2.a[0],m2.a[1])]||0,0);
+  const sum=o=>Object.values(o).reduce((s,v)=>s+v,0);
+  assert.equal(sum(H.O),4);                                /* jeden zápas 2 na 2 = 4 dvojice soupeřů */
+  assert.equal(sum(H.P),2);
+});
+
 test('rating: padel a squash se počítají odděleně',()=>{
   const c=setup(4),rd=addRound(c,ids(c));
   score(rd.matches[0],6,0);
